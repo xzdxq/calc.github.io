@@ -1,155 +1,182 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" id="viewport" content="target-densitydpi=device-dpi,width=750,user-scalable=no">
-    <meta name="format-detection" content="telephone=no,email=no">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-touch-fullscreen" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-    <meta content="房贷计算器" name="keywords" />
-    <meta content="房贷计算器" itemprop="description" name="description" />
-    <title>房贷计算器</title>
-    <link rel="stylesheet" href="css/common.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no,email=no">
+<title>xzdxq · 工具箱</title>
+<meta name="description" content="学车、房贷计算器、滑雪、街舞的学习与工具入口。">
+<style>
+  :root{
+    --bg:#0b0f16;
+    --panel:#111722;
+    --panel2:#151d2b;
+    --line:#243044;
+    --text:#e8eef8;
+    --muted:#93a1b5;
+    --red:#ff5a5f;
+    --cyan:#38d3d9;
+    --green:#57d98a;
+    --orange:#ff8a3d;
+    --blue:#5d9bff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(93,155,255,.16), transparent 60%),
+      radial-gradient(800px 480px at 90% 0%, rgba(255,138,61,.13), transparent 55%),
+      radial-gradient(700px 500px at 50% 110%, rgba(56,211,217,.08), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:56px 24px 40px}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(17,23,34,.6)
+  }
+  .kicker i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+  h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:16px 0 8px;letter-spacing:-.01em}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);max-width:640px;margin:0 0 34px;font-size:15.5px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{
+    position:relative;display:block;overflow:hidden;
+    background:linear-gradient(160deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;
+    transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+  }
+  .card::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+    background:radial-gradient(420px 200px at 100% 0%,var(--accent-soft),transparent 70%);
+    transition:opacity .25s ease;
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--accent-line);box-shadow:0 18px 44px rgba(0,0,0,.38)}
+  .card:hover::after{opacity:1}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .icon{
+    width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center;
+    background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);
+  }
+  .icon svg{width:27px;height:27px;display:block}
+  .badge{
+    font-size:11.5px;letter-spacing:.06em;color:var(--orange);
+    border:1px solid rgba(255,138,61,.4);background:rgba(255,138,61,.09);
+    border-radius:999px;padding:3px 9px;white-space:nowrap
+  }
+  .card h2{font-size:19px;margin:16px 0 4px;display:flex;align-items:center;gap:8px}
+  .card h2 small{font-weight:500;font-size:12px;color:var(--muted);letter-spacing:.02em}
+  .card p{margin:0;color:var(--muted);font-size:14px;min-height:44px}
+  .go{
+    display:inline-flex;align-items:center;gap:7px;margin-top:16px;
+    font-size:13.5px;color:var(--accent);font-weight:600
+  }
+  .go svg{width:15px;height:15px;transition:transform .2s ease}
+  .card:hover .go svg{transform:translateX(4px)}
+  .c-drive{--accent:var(--red);--accent-soft:rgba(255,90,95,.12);--accent-line:rgba(255,90,95,.42)}
+  .c-mortgage{--accent:var(--green);--accent-soft:rgba(87,217,138,.11);--accent-line:rgba(87,217,138,.4)}
+  .c-ski{--accent:var(--cyan);--accent-soft:rgba(56,211,217,.11);--accent-line:rgba(56,211,217,.4)}
+  .c-dance{--accent:var(--orange);--accent-soft:rgba(255,138,61,.12);--accent-line:rgba(255,138,61,.42)}
+  footer{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:36px;padding-top:18px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:12.5px
+  }
+  footer a{color:var(--blue)}
+  footer a:hover{text-decoration:underline}
+  @media (max-width:720px){
+    .wrap{padding:36px 16px 30px}
+    .grid{grid-template-columns:1fr}
+    .card p{min-height:0}
+  }
+</style>
 </head>
-
 <body>
-    <div class="calWrap">
-        <div class="cal_top topjianbian">
-            <div class="cal_nav displayflex">
-                <div class="cal_changenav outer_bx flexli current" data-name="benxi">等额本息</div>
-                <div class="cal_changenav outer_bj flexli" data-name="benjin">等额本金</div>
-            </div>
-            <div class="cal_result displayflex">
-                <div class="cal_resultli flexli">
-                    <div class="cal_title">参考月供(元)</div>
-                    <div class="cal_price cal_price_hook">0.00</div>
-                    <div class="cal_hktotal">还款总额(元)
-                        <span class="htotalnum">0.00万</span>
-                    </div>
-                </div>
-                <div class="cal_resultli flexli">
-                    <div class="cal_title cal_dijian"></div>
-                    <div class="cal_price cal_dijianprice"></div>
-                    <div class="cal_hktotal cal_right">支付利息(元)
-                        <span class="htotallixinum">0.00万</span>
-                    </div>
-                </div>
-            </div>
-            <div class="cal_benxiinfo">
-                <a class="cal_bxfont" id="typethml" href="#">等额本息还款详情</a>
-                <div class="cal_bxicon"></div>
-            </div>
-        </div>
+<div class="wrap">
+  <span class="kicker"><i></i>xzdxq.github.io</span>
+  <h1>一个入口，<em>四个工具</em></h1>
+  <p class="lead">把在学、在用的东西放在一起：开车复训、房贷计算、雪季笔记、街舞入门。</p>
 
-        <div class="cal_form">
-            <div class="cal_li border_bottom">
-                <div class="cal_leftname">贷款类型</div>
-                <div class="cal_rightselect">
-                    <select id="lanChange" class="lanchange daikuanchange">
-                        <option value="1" selected="selected">商业贷款</option>
-                        <option value="2">公积金贷款</option>
-                        <option value="3">组合贷款</option>
-                    </select>
-                    <div class="rightrow"></div>
-                </div>
-            </div>
-            <div class="cal_li border_bottom gjj_hook">
-                <div class="cal_leftname dkname" data-zuhe="公积金贷款金额">贷款金额</div>
-                <div class="cal_rightselect">
-                    <input type="tel" placeholder="请输入金额" maxlength="7" onkeyup="if(isNaN(value))execCommand('undo')" onafterpaste="if(isNaN(value))execCommand('undo')"
-                        class="lannum gjjf" />
-                    <span>万</span>
-                </div>
-            </div>
-            <div class="cal_li border_bottom gjj_hook">
-                <div class="cal_leftname">贷款年限</div>
-                <div class="cal_rightselect">
-                    <select id="gjjlanyear" class="lanchange yearchange">
-                        <option value="30">30年</option>
-                    </select>
-                    <div class="rightrow"></div>
-                </div>
-            </div>
-            <div class="cal_li gjj_hook">
-                <div class="cal_leftname">公积金利率</div>
-                <div class="cal_rightselect">
-                    <input type="tel" id="gjjRateInput" placeholder="请输入年利率" maxlength="5"
-                        onkeyup="if(isNaN(value))execCommand('undo')" onafterpaste="if(isNaN(value))execCommand('undo')"
-                        class="lannum rateinput" />
-                    <span>%</span>
-                </div>
-            </div>
-            <div class="cal_li border_bottom  shangdai_hook sdfund">
-                <div class="cal_leftname dkname" data-zuhe="商业贷款金额">贷款金额</div>
-                <div class="cal_rightselect">
-                    <input type="tel" placeholder="请输入金额" maxlength="7" onkeyup="if(isNaN(value))execCommand('undo')" onafterpaste="if(isNaN(value))execCommand('undo')"
-                        class="lannum shangyef" />
-                    <span>万</span>
-                </div>
-            </div>
-            <div class="cal_li border_bottom shangdai_hook">
-                <div class="cal_leftname">贷款年限</div>
-                <div class="cal_rightselect">
-                    <select id="sylanyear" class="lanchange yearchange">
-                        <option value="30">30年</option>
-                    </select>
-                    <div class="rightrow"></div>
-                </div>
-            </div>
-            <div class="cal_li shangdai_hook">
-                <div class="cal_leftname">商贷利率</div>
-                <div class="cal_rightselect">
-                    <input type="tel" id="shangyeRateInput" placeholder="请输入年利率" maxlength="5"
-                        onkeyup="if(isNaN(value))execCommand('undo')" onafterpaste="if(isNaN(value))execCommand('undo')"
-                        class="lannum rateinput" />
-                    <span>%</span>
-                </div>
-            </div>
+  <main class="grid">
+    <a class="card c-drive" href="driving/">
+      <div class="top">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="2.6"/>
+            <path d="M12 9.4V3.4M9.7 13.2 4.5 16.3M14.3 13.2l5.2 3.1"/>
+          </svg>
+        </span>
+      </div>
+      <h2>学车 <small>重新学开车</small></h2>
+      <p>C1 三年未摸车的复训手册：标志标线、场景判断、记分规则，以及电车实操。</p>
+      <span class="go">进入手册
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
 
+    <a class="card c-mortgage" href="mortgage/">
+      <div class="top">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2.5" width="16" height="19" rx="2.5"/>
+            <rect x="7" y="5.5" width="10" height="4" rx="1"/>
+            <path d="M7.5 13h.01M12 13h.01M16.5 13h.01M7.5 17h.01M12 17h.01M16.5 17h.01"/>
+          </svg>
+        </span>
+      </div>
+      <h2>房贷计算器 <small>等额本息 / 本金</small></h2>
+      <p>商贷、公积金、组合贷都能算；支持提前还款模拟和逐月还款明细导出。</p>
+      <span class="go">打开计算器
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
 
-        </div>
+    <a class="card c-ski" href="ski/">
+      <div class="top">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17"/>
+            <path d="M12 6.5 9.2 9M12 6.5 14.8 9M12 17.5 9.2 15M12 17.5l2.8-2.5"/>
+          </svg>
+        </span>
+        <span class="badge">建设中</span>
+      </div>
+      <h2>滑雪 <small>雪季笔记</small></h2>
+      <p>雪场选择、装备清单、换刃与重心练习的记录页，先占个位置。</p>
+      <span class="go">查看占位页
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
 
-        <!-- <div class="history_area">
-            <button id="historyRecordBtn" class="history_btn">上次输入记录</button>
-        </div> -->
+    <a class="card c-dance" href="dancing/">
+      <div class="top">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5.5l10-2v12.5"/>
+            <circle cx="6.5" cy="18" r="2.5"/>
+            <circle cx="16.5" cy="16" r="2.5"/>
+          </svg>
+        </span>
+      </div>
+      <h2>跳舞 <small>街舞 0 → 1</small></h2>
+      <p>从舞蹈体系到 Hiphop 基本功，配示意动图和 8 周路线；还有节奏 / 律动实验室。</p>
+      <span class="go">进入速查页
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+  </main>
 
-        <!-- 新增已还金额对比图表 -->
-        <div class="chart_container">
-            <h3 style="text-align: center; margin-bottom: 10px; color: #333;">已还金额对比</h3>
-            <canvas id="totalAmountChart" style="height: 400px;"></canvas>
-        </div>
-
-        <!-- 新增已还本金对比图表 -->
-        <div class="chart_container" style="margin-top: 60px;">
-            <h3 style="text-align: center; margin-bottom: 10px; color: #333;">已还本金对比</h3>
-            <canvas id="principalChart"></canvas>
-        </div>
-
-        <div class="chart_container" style="margin-top: 60px;">
-            <h3 style="text-align: center; margin-bottom: 10px; color: #333;">已还利息对比</h3>
-            <canvas id="interestChart"></canvas>
-        </div>
-
-        <!-- 新增差值对比图表 -->
-        <div class="chart_container" style="margin-top: 60px;">
-            <h3 style="text-align: center; margin-bottom: 10px; color: #333;">等额本息比等额本金多亏数额</h3>
-            <canvas id="differenceChart" style="height: 400px;"></canvas>
-        </div>
-
-        <!-- <div class="tips">以上为央行公布的贷款基准利率，结果仅供参考</div> -->
-
-    </div>
-
-    <script src="js/zepto.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="js/config.js"></script>
-    <script src="js/calculate.js"></script>
-    <script src="js/dom.js"></script>
+  <footer>
+    <span>xzdxq · 个人学习与工具站</span>
+    <a href="https://github.com/xzdxq" target="_blank" rel="noopener">GitHub ↗</a>
+  </footer>
+</div>
 </body>
-
-
 </html>
-
